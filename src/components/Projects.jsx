@@ -183,7 +183,7 @@ export default function Projects() {
           label={t('projects.label')}
           title={
             <>
-              {t('projects.title_part1')}{' '}
+              {t('projects.title')}{' '}
               <span className="font-serif-accent text-[var(--accent)] font-normal italic">
                 {t('projects.title_part2')}
               </span>

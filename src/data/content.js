@@ -65,13 +65,13 @@ export const projects = [
     featured: true,
   },
   {
-    id: 'supabase',
+    id: 'Telegram Bot',
     category: 'stack',
     image: '/projects/supabase.svg',
-    tags: ['React', 'Tailwind CSS', 'Supabase'],
+    tags: ['Node.js', 'Supabase'],
     liveUrl: '',
-    githubUrl: profile.githubUrl,
-    featured: false,
+    githubUrl: "https:t.me/dachavariantbot",
+    featured: true,
   },
 ];
 

@@ -116,9 +116,9 @@
         "title": "TurarZone",
         "desc": "A student-focused platform that helps students quickly find affordable housing and rental options."
       },
-      "supabase": {
-        "title": "React Tailwind Supabase",
-        "desc": "A modern starter stack with authentication, database and ready-made UI components."
+      "TelegramBot": {
+        "title": "Dachavariantbot",
+        "desc": "Find reliable vacation homes through the Dachavariantbot."
       }
     }
   },

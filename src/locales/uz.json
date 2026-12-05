@@ -116,9 +116,9 @@
         "title": "TurarZone",
         "desc": "Talabalar uchun arzon uy-joy va ijara variantlarini tez topishga yordam beruvchi qulay platforma."
       },
-      "supabase": {
-        "title": "React Tailwind Supabase",
-        "desc": "Autentifikatsiya, ma'lumotlar bazasi va tayyor UI komponentlarga ega zamonaviy starter stack."
+      "TelegramBot": {
+        "title": "Dachavariantbot",
+        "desc": "Dachavariant bot orqali ishonchli dachalarni toping."
       }
     }
   },
