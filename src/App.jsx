@@ -1,61 +1,72 @@
-import { useCallback, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import WarmAmbientBackground from './components/WarmAmbientBackground';
-import ScrollProgress from './components/ScrollProgress';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Experience from './components/Experience';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import OrderModal from './components/OrderModal';
-import ScrollToTop from './components/ScrollToTop';
+import { useCallback, useEffect, useState } from 'react';
+import { navItems } from './data/content';
+import Header from './components/TopHud';
+import HeroView from './components/HeroView';
+import AboutView from './components/AboutView';
+import SkillsView from './components/SkillsView';
+import ProjectsView from './components/ProjectsView';
+import JourneyView from './components/JourneyView';
+import ContactView from './components/ContactView';
+import RequestSheet from './components/RequestSheet';
+import Footer, { Starfield } from './components/CosmicBackground';
 
 export default function App() {
-  const { t } = useTranslation();
-  const [orderOpen, setOrderOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const [requestOpen, setRequestOpen] = useState(false);
 
-  const openOrder = useCallback(() => setOrderOpen(true), []);
-  const closeOrder = useCallback(() => setOrderOpen(false), []);
+  const navigate = useCallback((id) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const top = target.getBoundingClientRect().top + window.scrollY - 88;
+    window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+    window.history.replaceState(null, '', `#${id}`);
+  }, []);
+
+  useEffect(() => {
+    const sections = navItems.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(navItems.indexOf(visible.target.id));
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.2, 0.5] },
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (!navItems.includes(hash)) return;
+    const id = requestAnimationFrame(() => navigate(hash));
+    return () => cancelAnimationFrame(id);
+  }, [navigate]);
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden selection:bg-[#C8925A] selection:text-[#18110D]">
+    <div className="relative min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <Starfield />
       <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-14 focus:z-[110] focus:rounded-full focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-[#18110D]"
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-[var(--surface)] focus:px-4 focus:py-2 focus:text-sm focus:shadow-lg"
       >
-        {t('common.skip_to_content')}
+        Skip to content
       </a>
-
-      {/* Warm Ambient Canvas */}
-      <WarmAmbientBackground />
-
-      {/* Bronze Top Scroll Progress Indicator */}
-      <ScrollProgress />
-
-      {/* Modern Minimalist Glass Navbar */}
-      <Navbar onOrder={openOrder} />
-
-      {/* Main Content Sections */}
-      <main id="main-content" className="relative z-10">
-        <Hero onOrder={openOrder} />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
-      </main>
-
-      {/* Minimalist Footer */}
-      <Footer />
-
-      {/* Floating Back to Top Button */}
-      <ScrollToTop />
-
-      {/* Modern Order / Project Request Modal */}
-      <OrderModal open={orderOpen} onClose={closeOrder} />
+      <div className="relative z-10">
+        <Header active={active} onNavigate={navigate} onRequest={() => setRequestOpen(true)} />
+        <main id="main">
+          <HeroView onNavigate={navigate} onRequest={() => setRequestOpen(true)} />
+          <AboutView />
+          <SkillsView />
+          <ProjectsView />
+          <JourneyView />
+          <ContactView onRequest={() => setRequestOpen(true)} />
+        </main>
+        <Footer onNavigate={navigate} onRequest={() => setRequestOpen(true)} />
+      </div>
+      <RequestSheet open={requestOpen} onClose={() => setRequestOpen(false)} />
     </div>
   );
 }

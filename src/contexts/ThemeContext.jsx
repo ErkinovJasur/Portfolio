@@ -17,7 +17,7 @@ export function ThemeProvider({ children }) {
     root.style.colorScheme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#18110D' : '#FAF5EE');
+      ?.setAttribute('content', theme === 'dark' ? '#04050F' : '#F6F7FF');
     localStorage.setItem('portfolio_theme', theme);
   }, [theme]);
 
