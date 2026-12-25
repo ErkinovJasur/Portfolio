@@ -9,6 +9,7 @@ import JourneyView from './components/JourneyView';
 import ContactView from './components/ContactView';
 import RequestSheet from './components/RequestSheet';
 import Footer, { Starfield } from './components/CosmicBackground';
+import Snowfall from './components/Snowfall';
 
 export default function App() {
   const [active, setActive] = useState(0);
@@ -48,6 +49,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       <Starfield />
+      <Snowfall />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-[var(--surface)] focus:px-4 focus:py-2 focus:text-sm focus:shadow-lg"
