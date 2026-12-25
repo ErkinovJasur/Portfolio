@@ -28,6 +28,7 @@ export const stats = [
 ];
 
 export const coreSkills = [
+  { name: 'Next.js', level: 97 },
   { name: 'HTML5', level: 95 },
   { name: 'CSS3', level: 90 },
   { name: 'Tailwind CSS', level: 90 },
@@ -39,7 +40,7 @@ export const coreSkills = [
 ];
 
 export const skillGroups = [
-  { id: 'frontend', icon: 'code', items: ['React', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite'] },
+  { id: 'frontend', icon: 'code', items: ['Next.js', 'React', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite'] },
   { id: 'data', icon: 'database', items: ['Supabase', 'REST API', 'JSON', 'LocalStorage'] },
   { id: 'tools', icon: 'tools', items: ['Git', 'GitHub', 'VS Code', 'Figma', 'Vercel', 'Netlify'] },
   { id: 'ai', icon: 'bot', items: ['AI Agents', 'ChatGPT', 'Claude', 'GitHub Copilot'] },
