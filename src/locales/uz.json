@@ -108,14 +108,6 @@
       "stack": "starter stack"
     },
     "items": {
-      "dachahub": {
-        "title": "DachaHub",
-        "desc": "O'zbekistondagi dacha va dam olish maskanlarini topish, ko'rish va bron qilish uchun zamonaviy platforma."
-      },
-      "turarzone": {
-        "title": "TurarZone",
-        "desc": "Talabalar uchun arzon uy-joy va ijara variantlarini tez topishga yordam beruvchi qulay platforma."
-      },
       "TelegramBot": {
         "title": "Dachavariantbot",
         "desc": "Dachavariant bot orqali ishonchli dachalarni toping."

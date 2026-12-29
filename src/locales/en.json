@@ -108,14 +108,6 @@
       "stack": "starter stack"
     },
     "items": {
-      "dachahub": {
-        "title": "DachaHub",
-        "desc": "A modern platform to discover, explore and book the best dachas and vacation stays across Uzbekistan."
-      },
-      "turarzone": {
-        "title": "TurarZone",
-        "desc": "A student-focused platform that helps students quickly find affordable housing and rental options."
-      },
       "TelegramBot": {
         "title": "Dachavariantbot",
         "desc": "Find reliable vacation homes through the Dachavariantbot."

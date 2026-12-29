@@ -28,7 +28,7 @@ export const stats = [
 ];
 
 export const coreSkills = [
-  { name: 'Next.js', level: 97 },
+  { name: 'Next.js', level: 50 },
   { name: 'HTML5', level: 95 },
   { name: 'CSS3', level: 90 },
   { name: 'Tailwind CSS', level: 90 },
@@ -47,24 +47,6 @@ export const skillGroups = [
 ];
 
 export const projects = [
-  {
-    id: 'dachahub',
-    category: 'web',
-    image: '/projects/dachahub.svg',
-    tags: ['React', 'Tailwind CSS', 'Vercel'],
-    liveUrl: 'https://dachahub.vercel.app/',
-    githubUrl: profile.githubUrl,
-    featured: true,
-  },
-  {
-    id: 'turarzone',
-    category: 'web',
-    image: '/projects/turarzone.svg',
-    tags: ['React', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://turarzone.vercel.app/',
-    githubUrl: profile.githubUrl,
-    featured: true,
-  },
   {
     id: 'TelegramBot',
     category: 'stack',
